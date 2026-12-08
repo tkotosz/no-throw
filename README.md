@@ -27,7 +27,7 @@ time (by reflection), as a library deciding whether a callable it was given may 
 
 ## Checked by PHPStan
 
-On its own the attribute is a claim. [`tkotosz/phpstan-no-throw`](../phpstan-no-throw) checks it:
+On its own the attribute is a claim. `tkotosz/phpstan-no-throw` checks it:
 code marked `#[NoThrow]` (or `@throws void`) must not throw, nor call code that does not say it
 throws nothing. It knows this attribute without any configuration:
 
