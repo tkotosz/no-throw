@@ -1,0 +1,32 @@
+{
+    "name": "tkotosz/no-throw",
+    "description": "#[NoThrow]: an attribute declaring that code throws nothing, checked by PHPStan with tkotosz/phpstan-no-throw",
+    "type": "library",
+    "keywords": [
+        "exceptions",
+        "attribute",
+        "phpstan",
+        "static analysis"
+    ],
+    "license": "MIT",
+    "require": {
+        "php": ">=8.4"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.4",
+        "phpunit/phpunit": "^13.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Tkotosz\\NoThrow\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tkotosz\\NoThrow\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
