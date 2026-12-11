@@ -25,16 +25,17 @@ final class NoThrowTest extends TestCase
         self::assertCount(1, new \ReflectionFunction(quiet(...))->getAttributes(NoThrow::class));
         self::assertCount(1, new \ReflectionFunction($closure)->getAttributes(NoThrow::class));
         self::assertCount(1, new \ReflectionFunction($arrow)->getAttributes(NoThrow::class));
-        self::assertInstanceOf(
-            NoThrow::class,
+        self::assertEquals(
+            new NoThrow(),
             new \ReflectionClass(Quiet::class)->getAttributes(NoThrow::class)[0]->newInstance(),
+            'the attribute is made',
         );
     }
 
     public function testItGoesNowhereElse(): void
     {
         $this->expectException(\Error::class);
-        $this->expectExceptionMessage('cannot target property');
+        $this->expectExceptionMessageIsOrContains('cannot target property');
         new \ReflectionProperty(OnAProperty::class, 'value')->getAttributes(NoThrow::class)[0]->newInstance();
     }
 }
