@@ -6,6 +6,9 @@ namespace Tkotosz\NoThrow\Tests;
 
 use PHPUnit\Framework\TestCase;
 use Tkotosz\NoThrow\NoThrow;
+use Tkotosz\NoThrow\Tests\Fixtures\OnAProperty;
+use Tkotosz\NoThrow\Tests\Fixtures\Quiet;
+use Tkotosz\NoThrow\Tests\Fixtures\QuietMethod;
 
 /** Where the attribute goes, read by reflection as code reading it would. */
 final class NoThrowTest extends TestCase
@@ -22,7 +25,10 @@ final class NoThrowTest extends TestCase
         self::assertCount(1, new \ReflectionFunction(quiet(...))->getAttributes(NoThrow::class));
         self::assertCount(1, new \ReflectionFunction($closure)->getAttributes(NoThrow::class));
         self::assertCount(1, new \ReflectionFunction($arrow)->getAttributes(NoThrow::class));
-        self::assertInstanceOf(NoThrow::class, new \ReflectionClass(Quiet::class)->getAttributes(NoThrow::class)[0]->newInstance());
+        self::assertInstanceOf(
+            NoThrow::class,
+            new \ReflectionClass(Quiet::class)->getAttributes(NoThrow::class)[0]->newInstance(),
+        );
     }
 
     public function testItGoesNowhereElse(): void
@@ -31,27 +37,6 @@ final class NoThrowTest extends TestCase
         $this->expectExceptionMessage('cannot target property');
         new \ReflectionProperty(OnAProperty::class, 'value')->getAttributes(NoThrow::class)[0]->newInstance();
     }
-}
-
-#[NoThrow]
-final class Quiet
-{
-}
-
-final class QuietMethod
-{
-    #[NoThrow]
-    public function __invoke(): int
-    {
-        return 1;
-    }
-}
-
-final class OnAProperty
-{
-    /** @phpstan-ignore attribute.target (the mistake checked here) */
-    #[NoThrow]
-    public int $value = 1;
 }
 
 #[NoThrow]

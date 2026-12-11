@@ -80,6 +80,7 @@ by name.
 composer install
 vendor/bin/phpunit                 # where the attribute goes, read by reflection; the README's example
 vendor/bin/phpstan analyse         # level max
+vendor/bin/phpcs                   # code style (PSR-12); vendor/bin/phpcbf fixes it
 ```
 
 ## License
